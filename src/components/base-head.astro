@@ -52,6 +52,13 @@ const twitterCard =
 <meta name="color-scheme" content={theme} />
 <meta name="theme-color" content={theme === "dark" ? "#18181b" : "#fafafa"} />
 <script>
+  import { localizeArticle } from "../utils/localize-article.ts";
+
+  localizeArticle(document, new URL(location.href));
+  document.addEventListener("astro:before-swap", (event) =>
+    localizeArticle(event.newDocument, event.to),
+  );
+
   document.addEventListener("visibilitychange", function () {
     const favicon = document.querySelector('link[rel="icon"]') as HTMLLinkElement;
     if (document.visibilityState === "hidden") {

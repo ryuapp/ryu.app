@@ -20,12 +20,19 @@
   @apply text-xl leading-tight break-words;
 }
 
-#markup > p {
+html[data-article-language="ja"] [data-article-lang="en"],
+html[data-article-language="en"] [data-article-lang="ja"] {
+  display: none;
+}
+
+#markup > p,
+#markup > [data-article-lang] > p {
   @apply mt-6;
 }
 
 #markup :is(h1, h2, h3, h4, h5, h6) + p,
-#markup > h1 + time + p {
+#markup > h1 + time + p,
+#markup > [data-article-lang] > p:first-child {
   @apply mt-2;
 }
 

@@ -1,5 +1,6 @@
 ---
 import BaseHead from "../components/base-head.astro";
+import { articleLanguage } from "../utils/localize-article.ts";
 import Footer from "../components/footer.astro";
 import Breadcrumbs, { type Breadcrumb } from "../components/breadcrumbs.astro";
 
@@ -11,15 +12,26 @@ type Frontmatter = {
 type Props = {
   frontmatter: Frontmatter;
   breadcrumbs?: Array<Breadcrumb>;
+  bilingual?: boolean;
 };
 
-const { frontmatter, breadcrumbs } = Astro.props;
+const { frontmatter, breadcrumbs, bilingual } = Astro.props;
 const { title, description } = frontmatter;
 const publishedAt = frontmatter?.publishedAt;
 ---
 
-<html lang="en" class="bg-neutral-50 text-neutral-900">
+<html
+  lang="en"
+  data-article-language={bilingual ? "en" : undefined}
+  class="bg-neutral-50 text-neutral-900"
+>
   <head>
+    {bilingual && (
+      <script
+        is:inline
+        set:html={`document.documentElement.dataset.articleLanguage = document.documentElement.lang = (${articleLanguage.toString()})(new URL(location.href), navigator.language);`}
+      />
+    )}
     <BaseHead title={title} description={description} />
   </head>
   <body class="min-h-dvh bg-neutral-50 text-neutral-900" ontouchstart="">
@@ -32,6 +44,17 @@ const publishedAt = frontmatter?.publishedAt;
             <time class="text-xs text-neutral-500" datetime={publishedAt}>
               {publishedAt}
             </time>
+          )}
+          {bilingual && (
+            <span class="ml-2 inline-flex gap-1 text-xs">
+              <a lang="en" aria-current="page" href="?lang=en">
+                en
+              </a>
+              <span aria-hidden="true">/</span>
+              <a lang="ja" href="?lang=ja">
+                ja
+              </a>
+            </span>
           )}
           <slot />
         </article>

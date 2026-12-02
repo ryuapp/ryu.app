@@ -27,7 +27,12 @@ const blog = defineCollection({
   }),
 });
 
+const blogJa = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog-ja" }),
+});
+
 export const collections = {
   site,
   blog,
+  blogJa,
 };

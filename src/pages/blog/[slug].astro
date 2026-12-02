@@ -4,19 +4,30 @@ import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection("blog");
-  return blogEntries.map((entry) => {
-    return {
-      params: { slug: entry.id },
-      props: { entry },
-    };
-  });
+  const translations = new Map((await getCollection("blogJa")).map((entry) => [entry.id, entry]));
+  return blogEntries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, translation: translations.get(entry.id) },
+  }));
 }
 
-const { entry } = Astro.props;
+const { entry, translation } = Astro.props;
 const { Content } = await render(entry);
+const Japanese = translation && (await render(translation)).Content;
 const breadcrumbs = [{ name: "Blog", href: `/blog` }];
 ---
 
-<MarkdownLayout frontmatter={entry.data} breadcrumbs={breadcrumbs}>
-  <Content />
+<MarkdownLayout frontmatter={entry.data} breadcrumbs={breadcrumbs} bilingual={!!Japanese}>
+  {Japanese ? (
+    <>
+      <div data-article-lang="en">
+        <Content />
+      </div>
+      <div data-article-lang="ja">
+        <Japanese />
+      </div>
+    </>
+  ) : (
+    <Content />
+  )}
 </MarkdownLayout>
