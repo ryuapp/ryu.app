@@ -9,11 +9,11 @@
     "format": "oxfmt"
   },
   "dependencies": {
-    "astro": "7.4.4"
+    "astro": "7.4.13"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.3.3",
-    "oxfmt": "0.75.0",
-    "tailwindcss": "4.3.3"
+    "@tailwindcss/vite": "4.3.5",
+    "oxfmt": "0.80.0",
+    "tailwindcss": "4.3.5"
   }
 }
