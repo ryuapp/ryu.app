@@ -6,6 +6,16 @@ type Project = {
 
 export const projects = [
   {
+    name: "wasm-yaml",
+    description: "A Wasm-powered YAML parser and serializer for JavaScript.",
+    link: "https://github.com/ryuapp/wasm-yaml",
+  },
+  {
+    name: "openapi-content-mapper",
+    description: "A TypeScript content mapper for OpenAPI schemas.",
+    link: "https://github.com/ryuapp/openapi-content-mapper",
+  },
+  {
     name: "js-semver",
     description: "A node-semver compliant Rust crate.",
     link: "https://github.com/ryuapp/js-semver",
