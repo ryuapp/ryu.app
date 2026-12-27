@@ -18,11 +18,10 @@ const canonicalPath =
     .replace(/\.html$/, "")
     .replace(/\/$/, "") || "/";
 const canonicalUrl = new URL(canonicalPath, Astro.site).href.replace(/\/$/, "");
+const isBlogPost = canonicalPath.startsWith("/blog/");
 const imageUrl = new URL("/og.webp", Astro.site).href;
-const twitterCard =
-  canonicalPath === "/blog" || canonicalPath.startsWith("/blog/")
-    ? "summary"
-    : "summary_large_image";
+const twitterImageUrl = isBlogPost ? new URL("/og-square.webp", Astro.site).href : imageUrl;
+const twitterCard = isBlogPost ? "summary" : "summary_large_image";
 ---
 
 <meta charset="utf-8" />
@@ -41,7 +40,7 @@ const twitterCard =
 <meta name="twitter:card" content={twitterCard} />
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image" content={twitterImageUrl} />
 <meta name="twitter:image:alt" content={siteConfig.title} />
 <meta name="author" content={siteConfig.author} />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
