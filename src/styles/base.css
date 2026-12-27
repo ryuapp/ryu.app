@@ -51,6 +51,11 @@ html[data-article-language="en"] [data-article-lang="ja"] {
 #markup p {
   @apply text-sm leading-tight text-zinc-600;
 }
+
+#markup [data-article-lang="ja"] p {
+  @apply leading-relaxed;
+}
+
 #markup strong {
   @apply font-semibold;
 }
